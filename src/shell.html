@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS 2 System Builder — no-code, for Raspberry Pi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">R2</div><div><b>ROS 2 System Builder</b><small>no-code · Raspberry Pi</small></div></div>
+    <div class="proj">
+      <label>Workspace folder<input id="p-name" class="w1" spellcheck="false"></label>
+      <label>Package<input id="p-pkg" class="w2" spellcheck="false"></label>
+      <label>ROS 2 version
+        <select id="p-distro">
+          <option value="auto">Auto (from Ubuntu)</option>
+          <option value="humble">Humble · Ubuntu 22.04</option>
+          <option value="jazzy">Jazzy · Ubuntu 24.04</option>
+          <option value="kilted">Kilted · Ubuntu 24.04</option>
+          <option value="lyrical">Lyrical · Ubuntu 26.04</option>
+        </select>
+      </label>
+    </div>
+    <div class="spacer"></div>
+    <span id="status" class="status" title="Show problems">…</span>
+    <button class="btn" id="b-help" title="Help and shortcuts (?)">?</button>
+    <button class="btn" id="b-templates">Examples</button>
+    <button class="btn" id="b-new">New</button>
+    <button class="btn" id="b-open" title="Open a saved project (.json)">Open</button>
+    <button class="btn" id="b-save" title="Save this project as .json to edit it later">Save</button>
+    <button class="btn primary" id="b-zip" title="Download the full workspace (.zip) to copy to the Raspberry Pi">⬇ Download for Pi</button>
+    <input type="file" id="f-open" accept=".json,application/json" hidden>
+  </header>
+  <div class="main">
+    <aside class="left">
+      <div class="pal-head"><input id="pal-search" placeholder="Search blocks…" spellcheck="false"></div>
+      <div id="palette"></div>
+      <div class="pal-foot">Click or drag onto the canvas. Then drag between the dots to link nodes with topics, services and actions.</div>
+    </aside>
+    <section class="center">
+      <nav class="tabs">
+        <button class="tab on" data-tab="graph">Graph</button>
+        <button class="tab" data-tab="interfaces">Interfaces</button>
+        <button class="tab" data-tab="wiring">Wiring &amp; devices</button>
+        <button class="tab" data-tab="files">Generated files</button>
+        <button class="tab" data-tab="run">How to run</button>
+        <div class="tools" id="graph-tools">
+          <button class="btn small icon" id="b-undo" title="Undo (Ctrl/⌘+Z)">↶</button>
+          <button class="btn small icon" id="b-redo" title="Redo (Ctrl/⌘+Shift+Z)">↷</button>
+          <span class="tsep"></span>
+          <button class="btn small icon" id="b-zout" title="Zoom out (−)">−</button>
+          <span class="zl" id="zoom-level">100%</span>
+          <button class="btn small icon" id="b-zin" title="Zoom in (+)">+</button>
+          <button class="btn small" id="b-fit" title="Fit everything in view (F)">Fit</button>
+          <button class="btn small" id="b-layout" title="Re-arrange blocks left → right">Tidy</button>
+        </div>
+      </nav>
+      <div class="view" id="graph"></div>
+      <div class="view" id="interfaces" hidden></div>
+      <div class="view" id="wiring" hidden></div>
+      <div class="view" id="files" hidden></div>
+      <div class="view" id="run" hidden></div>
+      <div class="issues" id="issues"></div>
+    </section>
+    <aside class="right"><div class="insp" id="inspector"></div></aside>
+  </div>
+</div>
+<div class="modal" id="modal" hidden><div class="dlg" id="dlg"></div></div>
+<div class="toast" id="toast"></div>
+<div class="ctx" id="ctx" hidden></div>
+<script>/*CORE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

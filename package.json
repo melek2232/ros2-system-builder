@@ -1,0 +1,13 @@
+{
+  "name": "ros2-system-builder",
+  "version": "3.1.0-dev",
+  "private": true,
+  "description": "No-code graphical builder for ROS 2 systems on Raspberry Pi — in development",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "examples": "node tests/generate_examples.js",
+    "test:qos": "node tests/qos_regression.js",
+    "test:ui": "python3 tests/ui_test.py"
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "version": 3,
+  "generator": "3.0",
+  "name": "tour_ws",
+  "pkg": "tour",
+  "distro": "auto",
+  "domain_id": 0,
+  "simulate": false,
+  "base_frame": "base_link",
+  "publish_tf": true,
+  "respawn": true,
+  "maintainer": "engineer",
+  "email": "engineer@example.com",
+  "nodes": [
+    {
+      "id": "nmwcflprx1",
+      "type": "custom",
+      "name": "counter",
+      "params": {
+        "description": "Counts up once per second; /counter/reset sets it back to 0",
+        "params": [],
+        "state": [
+          {
+            "name": "count",
+            "init": "0"
+          }
+        ]
+      },
+      "x": 20,
+      "y": 40
+    },
+    {
+      "id": "nmwcflprx2",
+      "type": "custom",
+      "name": "monitor",
+      "params": {
+        "description": "Starts a job every 10 counts",
+        "params": [],
+        "state": [
+          {
+            "name": "last_result",
+            "init": "''"
+          }
+        ]
+      },
+      "x": 620,
+      "y": 40
+    },
+    {
+      "id": "nmwcflprx3",
+      "type": "custom",
+      "name": "worker",
+      "params": {
+        "description": "Executes jobs and reports progress",
+        "params": [
+          {
+            "name": "seconds_per_part",
+            "type": "float",
+            "value": "0.5"
+          }
+        ],
+        "state": []
+      },
+      "x": 620,
+      "y": 330
+    }
+  ],
+  "channels": [
+    {
+      "id": "cmwcflprxkxgh",
+      "kind": "topic",
+      "name": "/counter",
+      "type": "std_msgs/msg/Int32",
+      "x": 330,
+      "y": 60,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflpryhsb3",
+      "kind": "service",
+      "name": "/counter/reset",
+      "type": "std_srvs/srv/Trigger",
+      "x": 330,
+      "y": 170
+    },
+    {
+      "id": "cmwcflprybv5t",
+      "kind": "action",
+      "name": "/run_job",
+      "type": "@/action/RunJob",
+      "x": 330,
+      "y": 330
+    }
+  ],
+  "links": [
+    {
+      "id": "lmwcflpry7ajj",
+      "node": "nmwcflprx1",
+      "channel": "cmwcflprxkxgh",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [
+          {
+            "f": "data",
+            "e": "s.count"
+          }
+        ],
+        "store": [
+          {
+            "v": "count",
+            "e": "s.count + 1"
+          }
+        ],
+        "log": false
+      }
+    },
+    {
+      "id": "lmwcflpryoaku",
+      "node": "nmwcflprx1",
+      "channel": "cmwcflpryhsb3",
+      "role": "server",
+      "cfg": {
+        "assign": [
+          {
+            "f": "success",
+            "e": "True"
+          },
+          {
+            "f": "message",
+            "e": "f'counter was {s.count}'"
+          }
+        ],
+        "store": [
+          {
+            "v": "count",
+            "e": "0"
+          }
+        ],
+        "log": true,
+        "triggers": []
+      }
+    },
+    {
+      "id": "lmwcflpry52c4",
+      "node": "nmwcflprx2",
+      "channel": "cmwcflprybv5t",
+      "role": "aclient",
+      "cfg": {
+        "mode": "event",
+        "rate_hz": 0.1,
+        "cond": "",
+        "assign": [
+          {
+            "f": "parts",
+            "e": "msg.data // 10"
+          }
+        ],
+        "store": [
+          {
+            "v": "last_result",
+            "e": "f'{msg.produced} parts ok={msg.ok}'"
+          }
+        ],
+        "log": true,
+        "triggers": []
+      }
+    },
+    {
+      "id": "lmwcflprywf5z",
+      "node": "nmwcflprx2",
+      "channel": "cmwcflprxkxgh",
+      "role": "sub",
+      "cfg": {
+        "cond": "msg.data > 0 and msg.data % 10 == 0",
+        "store": [],
+        "log": true,
+        "triggers": [
+          "lmwcflpry52c4"
+        ]
+      }
+    },
+    {
+      "id": "lmwcflprywehs",
+      "node": "nmwcflprx3",
+      "channel": "cmwcflprybv5t",
+      "role": "aserver",
+      "cfg": {
+        "duration": "goal.parts * p.seconds_per_part",
+        "steps": "goal.parts",
+        "accept": "",
+        "single": true,
+        "feedback": [
+          {
+            "f": "progress",
+            "e": "progress"
+          },
+          {
+            "f": "done",
+            "e": "step"
+          }
+        ],
+        "result": [
+          {
+            "f": "ok",
+            "e": "True"
+          },
+          {
+            "f": "produced",
+            "e": "goal.parts"
+          }
+        ],
+        "store": [],
+        "log": true,
+        "triggers": []
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "action",
+      "name": "RunJob",
+      "description": "Produce a number of parts",
+      "goal": [
+        {
+          "t": "int32",
+          "n": "parts"
+        }
+      ],
+      "result": [
+        {
+          "t": "bool",
+          "n": "ok"
+        },
+        {
+          "t": "int32",
+          "n": "produced"
+        }
+      ],
+      "feedback": [
+        {
+          "t": "float32",
+          "n": "progress"
+        },
+        {
+          "t": "int32",
+          "n": "done"
+        }
+      ]
+    }
+  ]
+}

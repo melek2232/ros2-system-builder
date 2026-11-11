@@ -1,0 +1,263 @@
+{
+  "version": 3,
+  "generator": "3.0",
+  "name": "mobile_robot_ws",
+  "pkg": "mobile_robot",
+  "distro": "auto",
+  "domain_id": 0,
+  "simulate": false,
+  "base_frame": "base_link",
+  "publish_tf": true,
+  "respawn": true,
+  "maintainer": "engineer",
+  "email": "engineer@example.com",
+  "nodes": [
+    {
+      "id": "nmwcflps118",
+      "type": "teleop",
+      "name": "teleop",
+      "params": {
+        "topic": "/cmd_vel_teleop"
+      },
+      "x": 20,
+      "y": 40
+    },
+    {
+      "id": "nmwcflps119",
+      "type": "rplidar",
+      "name": "lidar",
+      "params": {
+        "model": "A1",
+        "serial_port": "/dev/ttyUSB0",
+        "topic": "/scan",
+        "frame_id": "laser",
+        "inverted": false,
+        "mount_x": 0,
+        "mount_y": 0,
+        "mount_z": 0.15,
+        "mount_yaw": 0
+      },
+      "x": 20,
+      "y": 260
+    },
+    {
+      "id": "nmwcflps220",
+      "type": "safety_stop",
+      "name": "safety_stop",
+      "params": {
+        "cmd_in": "/cmd_vel_teleop",
+        "cmd_out": "/cmd_vel",
+        "distance_topic": "/scan",
+        "input_type": "LaserScan",
+        "front_angle_deg": 30,
+        "front_offset_deg": 0,
+        "stop_distance": 0.3,
+        "sensor_timeout_s": 1
+      },
+      "x": 620,
+      "y": 120
+    },
+    {
+      "id": "nmwcflps221",
+      "type": "serial_drive",
+      "name": "motors",
+      "params": {
+        "port": "/dev/ttyACM0",
+        "baud": 115200,
+        "topic": "/cmd_vel",
+        "wheel_separation": 0.15,
+        "max_speed": 0.5,
+        "min_pwm": 0.3,
+        "invert_left": false,
+        "invert_right": false,
+        "timeout_s": 0.5,
+        "a_ena": 5,
+        "a_in1": 7,
+        "a_in2": 8,
+        "a_enb": 6,
+        "a_in3": 9,
+        "a_in4": 10
+      },
+      "x": 1220,
+      "y": 120
+    },
+    {
+      "id": "nmwcflps222",
+      "type": "rosbridge",
+      "name": "web_bridge",
+      "params": {
+        "port": 9090
+      },
+      "x": 620,
+      "y": 420
+    },
+    {
+      "id": "nmwcflps223",
+      "type": "cpu_temp",
+      "name": "pi_health",
+      "params": {
+        "topic": "/pi/cpu_temperature",
+        "rate_hz": 1,
+        "warn_above": 75
+      },
+      "x": 20,
+      "y": 470
+    }
+  ],
+  "channels": [
+    {
+      "id": "cmwcflps1zhao",
+      "kind": "topic",
+      "name": "/cmd_vel_teleop",
+      "type": "geometry_msgs/msg/Twist",
+      "x": 370,
+      "y": 40,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps2zn5s",
+      "kind": "topic",
+      "name": "/scan",
+      "type": "sensor_msgs/msg/LaserScan",
+      "x": 370,
+      "y": 260,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps2z9zs",
+      "kind": "topic",
+      "name": "/cmd_vel",
+      "type": "geometry_msgs/msg/Twist",
+      "x": 970,
+      "y": 120,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps2uy15",
+      "kind": "topic",
+      "name": "/pi/cpu_temperature",
+      "type": "sensor_msgs/msg/Temperature",
+      "x": 370,
+      "y": 470,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "lmwcflps1hmvb",
+      "node": "nmwcflps118",
+      "channel": "cmwcflps1zhao",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [],
+        "store": [],
+        "log": false
+      },
+      "port": "topic"
+    },
+    {
+      "id": "lmwcflps2r3v1",
+      "node": "nmwcflps119",
+      "channel": "cmwcflps2zn5s",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [],
+        "store": [],
+        "log": false
+      },
+      "port": "topic"
+    },
+    {
+      "id": "lmwcflps2vrsb",
+      "node": "nmwcflps220",
+      "channel": "cmwcflps1zhao",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [],
+        "log": true,
+        "triggers": []
+      },
+      "port": "cmd_in"
+    },
+    {
+      "id": "lmwcflps25pz8",
+      "node": "nmwcflps220",
+      "channel": "cmwcflps2zn5s",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [],
+        "log": true,
+        "triggers": []
+      },
+      "port": "distance_topic"
+    },
+    {
+      "id": "lmwcflps289jk",
+      "node": "nmwcflps220",
+      "channel": "cmwcflps2z9zs",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [],
+        "store": [],
+        "log": false
+      },
+      "port": "cmd_out"
+    },
+    {
+      "id": "lmwcflps2g3xn",
+      "node": "nmwcflps221",
+      "channel": "cmwcflps2z9zs",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [],
+        "log": true,
+        "triggers": []
+      },
+      "port": "topic"
+    },
+    {
+      "id": "lmwcflps2xqbe",
+      "node": "nmwcflps223",
+      "channel": "cmwcflps2uy15",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [],
+        "store": [],
+        "log": false
+      },
+      "port": "topic"
+    }
+  ],
+  "interfaces": []
+}

@@ -1,0 +1,122 @@
+{
+  "version": 2,
+  "generator": "2.0",
+  "name": "avoider_car_ws",
+  "pkg": "avoider_car",
+  "distro": "auto",
+  "domain_id": 0,
+  "simulate": false,
+  "base_frame": "base_link",
+  "publish_tf": true,
+  "respawn": true,
+  "maintainer": "student",
+  "email": "student@example.com",
+  "nodes": [
+    {
+      "id": "nmwc7373l28",
+      "type": "ultrasonic",
+      "name": "ultrasonic",
+      "params": {
+        "trigger_pin": 23,
+        "echo_pin": 24,
+        "topic": "/distance",
+        "frame_id": "ultrasonic_link",
+        "max_distance": 2,
+        "rate_hz": 10,
+        "mount_x": 0.1,
+        "mount_y": 0,
+        "mount_z": 0.05,
+        "mount_yaw": 0
+      },
+      "x": 20,
+      "y": 30
+    },
+    {
+      "id": "nmwc7373l29",
+      "type": "gpio_input",
+      "name": "start_button",
+      "params": {
+        "pin": 27,
+        "pull_up": true,
+        "mode": "toggle",
+        "initial_toggle": false,
+        "topic": "/robot_enable",
+        "rate_hz": 20
+      },
+      "x": 20,
+      "y": 250
+    },
+    {
+      "id": "nmwc7373l30",
+      "type": "avoider",
+      "name": "avoider",
+      "params": {
+        "distance_topic": "/distance",
+        "input_type": "Range",
+        "front_angle_deg": 30,
+        "front_offset_deg": 0,
+        "cmd_out": "/cmd_vel",
+        "forward_speed": 0.2,
+        "turn_speed": 1.5,
+        "stop_distance": 0.25,
+        "backup_time_s": 0.4,
+        "turn_time_s": 0.8,
+        "use_enable": true,
+        "enable_topic": "/robot_enable"
+      },
+      "x": 300,
+      "y": 110
+    },
+    {
+      "id": "nmwc7373l31",
+      "type": "diff_drive",
+      "name": "wheels",
+      "params": {
+        "ena": 12,
+        "in1": 5,
+        "in2": 6,
+        "enb": 13,
+        "in3": 20,
+        "in4": 21,
+        "topic": "/cmd_vel",
+        "wheel_separation": 0.15,
+        "max_speed": 0.5,
+        "min_pwm": 0.3,
+        "invert_left": false,
+        "invert_right": false,
+        "timeout_s": 0.5
+      },
+      "x": 570,
+      "y": 110
+    },
+    {
+      "id": "nmwc7373l32",
+      "type": "rule",
+      "name": "rule",
+      "params": {
+        "input_topic": "/distance",
+        "input_type": "Range",
+        "front_angle_deg": 30,
+        "front_offset_deg": 0,
+        "operator": "<",
+        "threshold": 0.25,
+        "output_topic": "/obstacle_near"
+      },
+      "x": 300,
+      "y": 360
+    },
+    {
+      "id": "nmwc7373l33",
+      "type": "gpio_output",
+      "name": "obstacle_led",
+      "params": {
+        "pin": 17,
+        "topic": "/obstacle_near",
+        "active_high": true,
+        "initial_on": false
+      },
+      "x": 570,
+      "y": 360
+    }
+  ]
+}

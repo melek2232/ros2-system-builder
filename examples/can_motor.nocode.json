@@ -1,0 +1,358 @@
+{
+  "version": 3,
+  "generator": "3.0",
+  "name": "can_motor_ws",
+  "pkg": "can_motor",
+  "distro": "auto",
+  "domain_id": 0,
+  "simulate": false,
+  "base_frame": "base_link",
+  "publish_tf": true,
+  "respawn": true,
+  "maintainer": "engineer",
+  "email": "engineer@example.com",
+  "nodes": [
+    {
+      "id": "nmwcflps115",
+      "type": "can_bus",
+      "name": "can",
+      "params": {
+        "interface": "can0",
+        "bitrate": 500000,
+        "hat": "usb",
+        "signals": [
+          {
+            "name": "motor_rpm",
+            "dir": "rx",
+            "can_id": "0x181",
+            "extended": false,
+            "start": 0,
+            "length": 2,
+            "dtype": "unsigned",
+            "endian": "little",
+            "scale": 1,
+            "offset": 0,
+            "period_ms": 0
+          },
+          {
+            "name": "motor_temp",
+            "dir": "rx",
+            "can_id": "0x181",
+            "extended": false,
+            "start": 2,
+            "length": 1,
+            "dtype": "signed",
+            "endian": "little",
+            "scale": 1,
+            "offset": -40,
+            "period_ms": 0
+          },
+          {
+            "name": "target_rpm",
+            "dir": "tx",
+            "can_id": "0x201",
+            "extended": false,
+            "start": 0,
+            "length": 2,
+            "dtype": "unsigned",
+            "endian": "little",
+            "scale": 1,
+            "offset": 0,
+            "period_ms": 100
+          }
+        ]
+      },
+      "x": 20,
+      "y": 60
+    },
+    {
+      "id": "nmwcflps116",
+      "type": "custom",
+      "name": "motor_supervisor",
+      "params": {
+        "description": "Enable, speed command and over-temperature protection",
+        "params": [
+          {
+            "name": "max_temp_c",
+            "type": "float",
+            "value": "80"
+          }
+        ],
+        "state": [
+          {
+            "name": "enabled",
+            "init": "False"
+          },
+          {
+            "name": "target",
+            "init": "0.0"
+          },
+          {
+            "name": "temp",
+            "init": "0.0"
+          }
+        ]
+      },
+      "x": 620,
+      "y": 60
+    },
+    {
+      "id": "nmwcflps117",
+      "type": "recorder",
+      "name": "recorder",
+      "params": {
+        "output_dir": "~/ros_bags",
+        "record_all": false,
+        "max_size_mb": 512,
+        "storage": "default"
+      },
+      "x": 920,
+      "y": 420
+    }
+  ],
+  "channels": [
+    {
+      "id": "cmwcflps10vgj",
+      "kind": "topic",
+      "name": "/can/target_rpm/set",
+      "type": "std_msgs/msg/Float64",
+      "x": -270,
+      "y": 60,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps12mlm",
+      "kind": "topic",
+      "name": "/can/motor_rpm",
+      "type": "std_msgs/msg/Float64",
+      "x": 370,
+      "y": 116,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps1cj5y",
+      "kind": "topic",
+      "name": "/can/motor_temp",
+      "type": "std_msgs/msg/Float64",
+      "x": 370,
+      "y": 172,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps1w9e9",
+      "kind": "topic",
+      "name": "/motor/target_rpm",
+      "type": "std_msgs/msg/Float64",
+      "x": 330,
+      "y": 330,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    },
+    {
+      "id": "cmwcflps1xxsb",
+      "kind": "service",
+      "name": "/motor/enable",
+      "type": "std_srvs/srv/SetBool",
+      "x": 330,
+      "y": 430
+    },
+    {
+      "id": "cmwcflps169ry",
+      "kind": "topic",
+      "name": "/motor/overheat",
+      "type": "std_msgs/msg/Bool",
+      "x": 920,
+      "y": 300,
+      "qos": {
+        "reliability": "reliable",
+        "durability": "volatile",
+        "depth": 10
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "lmwcflps1r3k2",
+      "node": "nmwcflps115",
+      "channel": "cmwcflps10vgj",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [],
+        "log": true,
+        "triggers": []
+      },
+      "port": "tx:target_rpm"
+    },
+    {
+      "id": "lmwcflps14btd",
+      "node": "nmwcflps115",
+      "channel": "cmwcflps12mlm",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [],
+        "store": [],
+        "log": false
+      },
+      "port": "rx:motor_rpm"
+    },
+    {
+      "id": "lmwcflps175rh",
+      "node": "nmwcflps115",
+      "channel": "cmwcflps1cj5y",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [],
+        "store": [],
+        "log": false
+      },
+      "port": "rx:motor_temp"
+    },
+    {
+      "id": "lmwcflps1m8pz",
+      "node": "nmwcflps116",
+      "channel": "cmwcflps10vgj",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 10,
+        "cond": "",
+        "assign": [
+          {
+            "f": "data",
+            "e": "s.target if (s.enabled and s.temp < p.max_temp_c) else 0.0"
+          }
+        ],
+        "store": [],
+        "log": false
+      }
+    },
+    {
+      "id": "lmwcflps1rnee",
+      "node": "nmwcflps116",
+      "channel": "cmwcflps1cj5y",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [
+          {
+            "v": "temp",
+            "e": "msg.data"
+          }
+        ],
+        "log": false,
+        "triggers": []
+      }
+    },
+    {
+      "id": "lmwcflps1bvuu",
+      "node": "nmwcflps116",
+      "channel": "cmwcflps1w9e9",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [
+          {
+            "v": "target",
+            "e": "clamp(msg.data, 0, 3000)"
+          }
+        ],
+        "log": true,
+        "triggers": []
+      }
+    },
+    {
+      "id": "lmwcflps1ckbg",
+      "node": "nmwcflps116",
+      "channel": "cmwcflps1xxsb",
+      "role": "server",
+      "cfg": {
+        "assign": [
+          {
+            "f": "success",
+            "e": "True"
+          },
+          {
+            "f": "message",
+            "e": "'enabled' if msg.data else 'disabled'"
+          }
+        ],
+        "store": [
+          {
+            "v": "enabled",
+            "e": "msg.data"
+          }
+        ],
+        "log": true,
+        "triggers": []
+      }
+    },
+    {
+      "id": "lmwcflps1zlp1",
+      "node": "nmwcflps116",
+      "channel": "cmwcflps169ry",
+      "role": "pub",
+      "cfg": {
+        "mode": "timer",
+        "rate_hz": 1,
+        "cond": "",
+        "assign": [
+          {
+            "f": "data",
+            "e": "s.temp >= p.max_temp_c"
+          }
+        ],
+        "store": [],
+        "log": false
+      }
+    },
+    {
+      "id": "lmwcflps1hxij",
+      "node": "nmwcflps117",
+      "channel": "cmwcflps12mlm",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [],
+        "log": true,
+        "triggers": []
+      },
+      "port": "rec"
+    },
+    {
+      "id": "lmwcflps1hn3i",
+      "node": "nmwcflps117",
+      "channel": "cmwcflps1cj5y",
+      "role": "sub",
+      "cfg": {
+        "cond": "",
+        "store": [],
+        "log": true,
+        "triggers": []
+      },
+      "port": "rec"
+    }
+  ],
+  "interfaces": []
+}
