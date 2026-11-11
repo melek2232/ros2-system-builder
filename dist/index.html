@@ -401,7 +401,7 @@ const imp = (t) => `from ${MSG[t].pkg}.msg import ${t}`;
 const SENSOR_TYPES = new Set(['Range', 'LaserScan', 'Imu', 'Image', 'CompressedImage', 'Temperature']);
 /* Best-effort subscribers receive from both reliable and best-effort publishers (lidar drivers often use best-effort). */
 const qos = (t) => SENSOR_TYPES.has(t) ? 'qos_profile_sensor_data' : '10';
-const GEN_VERSION = '3.0';
+const GEN_VERSION = '3.1';
 
 /* ---------- ROS interface catalog (v3) ---------- */
 /* Field lists let the no-code editor offer the right fields in assignments. */
