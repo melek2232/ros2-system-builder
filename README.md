@@ -2,8 +2,9 @@
 
 ![status](https://img.shields.io/badge/status-in%20development-orange)
 ![version](https://img.shields.io/badge/version-3.1.0--dev-blue)
-![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%7C%20Jazzy%20%7C%20Kilted%20%7C%20Lyrical-22314E)
-![platform](https://img.shields.io/badge/target-Raspberry%20Pi%204-C51A4A)
+![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy%20(tested)-22314E)
+![platform](https://img.shields.io/badge/target-Raspberry%20Pi%20(hardware%20tests%20pending)-C51A4A)
+[![CI](https://github.com/melek2232/ros2-system-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/melek2232/ros2-system-builder/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > [!WARNING]
@@ -14,6 +15,8 @@
 
 A **no-code graphical tool** to design a complete ROS 2 system — your own logic, hardware drivers, PLCs and networks — and download a
 **ready-to-build workspace for a Raspberry Pi**, with the scripts that install every dependency, build, test and run it.
+
+**Try it in the browser:** [melek2232.github.io/ros2-system-builder](https://melek2232.github.io/ros2-system-builder/) (nothing to install; the page works offline once loaded).
 
 ![PLC station example](docs/screenshots/plc_station.png)
 
@@ -63,9 +66,10 @@ my_system_ws/
 
 ## Quick start
 
-1. Open [`dist/index.html`](dist/index.html) in a browser (it is a single self-contained file, works offline).
+1. Open the [live version](https://melek2232.github.io/ros2-system-builder/), or [`dist/index.html`](dist/index.html) locally (a single self-contained file that works offline).
 2. Pick an example or start empty, add nodes and channels, link them, and click **Download for Pi**.
-3. On the Raspberry Pi (Ubuntu Server 22.04 / 24.04 / 26.04, 64-bit):
+3. On the Raspberry Pi (64-bit Ubuntu Server 24.04 with ROS 2 Jazzy is the tested combination; the install script also
+   supports 22.04 / Humble, 24.04 / Kilted and 26.04 / Lyrical, which are not tested yet):
 
 ```bash
 unzip my_system_ws.zip && cd my_system_ws
@@ -100,7 +104,7 @@ chmod +x *.sh && ./install_dependencies.sh && sudo reboot
 - [ ] **Code node**: write a link's behaviour in Python inside the builder
 - [ ] OPC UA client, Nav2 and SLAM blocks, lifecycle nodes
 - [ ] Multi-machine projects (Pi + PC) with QoS checks across machines
-- [ ] Automated CI running the generated workspaces in a ROS 2 container
+- [ ] CI that builds the generated workspaces in a ROS 2 container (CI currently runs the generator, QoS regression and UI tests)
 
 ## Development
 
