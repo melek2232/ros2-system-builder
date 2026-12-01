@@ -61,21 +61,7 @@ function redo() { if (!redoStack.length) return toast('Nothing to redo'); undoSt
 function updateUndo() { const u = $('#b-undo'), r = $('#b-redo'); if (u) u.disabled = !undoStack.length && !commitT; if (r) r.disabled = !redoStack.length; }
 
 /* ---------- downloads ---------- */
-let downloads = null;
-const dlReady = (window.claude && typeof window.claude.use === 'function')
-  ? window.claude.use('downloads').then(d => { downloads = d; return d; }).catch(() => null)
-  : Promise.resolve(null);
-async function saveFile(filename, data) {
-  await dlReady;
-  if (downloads) {
-    try { await downloads.save({ filename, data: new Blob([data]) }); toast(`Saved ${filename}`); }
-    catch (e) {
-      if (e && e.code === 'declined') toast('Download cancelled');
-      else if (e && e.code === 'rate_limited') toast('A download prompt is already open');
-      else toast('Downloads are not available in this view');
-    }
-    return;
-  }
+function saveFile(filename, data) {
   const url = URL.createObjectURL(new Blob([data]));
   const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);

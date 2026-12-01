@@ -1,8 +1,14 @@
 # Changelog
 
-> 🚧 The project is in active development. Versions below are development milestones, not stable releases.
+> The project is in active development. Versions below are development milestones, not stable releases.
+> Versions 1.0 to 3.0 were developed before this repository was created, so they have no separate commits or tags.
 
-## 3.1.0-dev — expert review
+## Unreleased
+- Live version on GitHub Pages, CI workflow (generator, QoS regression, UI test, `dist/` up to date).
+- Downloads use the standard browser download in every environment.
+- README: tested platforms stated precisely (ROS 2 Jazzy on Ubuntu 24.04; other distros not tested yet).
+
+## 3.1.0-dev — code review fixes
 - **Fixed (critical):** QoS mismatches between Function nodes and drivers silently dropped data. The generated code now chooses compatible QoS automatically and reports each adjustment.
 - **Fixed (security):** user-provided device names, hosts and interface names are validated and shell-quoted in every generated script.
 - **Fixed:** Function nodes are thread-safe (one re-entrant lock); "one goal at a time" action servers no longer accept two simultaneous goals; action cancel reacts within 50 ms.
