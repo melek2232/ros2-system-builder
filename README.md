@@ -15,7 +15,7 @@
 A **no-code graphical tool** to design a complete ROS 2 system — your own logic, hardware drivers, PLCs and networks — and download a
 **ready-to-build workspace for a Raspberry Pi**, with the scripts that install every dependency, build, test and run it.
 
-![PLC station example](docs/screenshots/plc_station.png)
+![Tour of the editor: draw the system, define links and messages, check the wiring, download the code](docs/screenshots/tour.gif)
 
 ## Why
 
