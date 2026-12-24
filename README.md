@@ -1,5 +1,6 @@
 # ROS 2 System Builder
 
+![CI](https://github.com/melek2232/ros2-system-builder/actions/workflows/ci.yml/badge.svg)
 ![status](https://img.shields.io/badge/status-in%20development-orange)
 ![version](https://img.shields.io/badge/version-3.1.0--dev-blue)
 ![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%7C%20Jazzy%20%7C%20Kilted%20%7C%20Lyrical-22314E)
